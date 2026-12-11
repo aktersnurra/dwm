@@ -89,8 +89,8 @@ static const Layout layouts[] = {
 	{ MODKEY|ShiftMask,             KEY,      tag,            {.ui = 1 << TAG} }, \
 	{ MODKEY|ControlMask|ShiftMask, KEY,      toggletag,      {.ui = 1 << TAG} },
 #define STACKKEYS(MOD,ACTION) \
-	{ MOD, XK_j,     ACTION##stack, {.i = INC(+1) } }, \
-	{ MOD, XK_k,     ACTION##stack, {.i = INC(-1) } }, \
+	{ MOD, XK_n,     ACTION##stack, {.i = INC(+1) } }, \
+	{ MOD, XK_e,     ACTION##stack, {.i = INC(-1) } }, \
   { MOD, XK_h, ACTION##stack, {.i = 0}},
 
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
@@ -140,8 +140,8 @@ static const Key keys[] = {
   STACKKEYS(MODKEY|ShiftMask,                              push)
 	{ MODKEY,                       XK_o,                    incnmaster,     {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_o,                    incnmaster,     {.i = -1 } },
-	{ MODKEY,                       XK_l,                    setmfact,       {.f = -0.05} },
-	{ MODKEY,                       XK_h,                    setmfact,       {.f = +0.05} },
+	{ MODKEY,                       XK_m,                    setmfact,       {.f = -0.05} },
+	{ MODKEY,                       XK_i,                    setmfact,       {.f = +0.05} },
 	{ MODKEY,                       XK_Return,               zoom,           {0} },
 	{ MODKEY|ShiftMask,             XK_a,                    defaultgaps,    {0} },
 	{ MODKEY,                       XK_a,                    togglegaps,     {0} },
@@ -153,7 +153,7 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_l,                    setlayout,      {.v = &layouts[0]} },
 	{ MODKEY|ShiftMask,             XK_u,                    setlayout,      {.v = &layouts[2]} },
 	{ MODKEY|ShiftMask,             XK_y,                    setlayout,      {.v = &layouts[5]} },
-	{ MODKEY|ShiftMask,             XK_n,                    setlayout,      {.v = &layouts[6]} },
+	{ MODKEY|ShiftMask,             XK_j,                    setlayout,      {.v = &layouts[6]} },
   { MODKEY,                       XK_s,                    togglesticky,   {0} },
   { MODKEY,                       XK_f,                    togglefullscr,  {0} },
 	{ MODKEY,                       XK_z,                    view,           {.ui = ~0 } },
@@ -163,8 +163,8 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_comma,                tagmon,         {.i = -1 } },
 	{ MODKEY|ShiftMask,             XK_period,               tagmon,         {.i = +1 } },
   { MODKEY,                       XK_BackSpace,            spawn,          SHCMD("sysact") },
-  { MODKEY,                       XK_m,                    spawn,          SHCMD("mailsync") },
-  { MODKEY|ShiftMask,             XK_m,                    spawn,          SHCMD("remaps") },
+  { MODKEY|ShiftMask,             XK_c,                    spawn,          SHCMD("mailsync") },
+  { MODKEY|ShiftMask,             XK_BackSpace,            spawn,          SHCMD("remaps") },
   { MODKEY,                       XK_g,                    spawn,          {.v = (const char*[]){ "mounter", NULL } } },
   { MODKEY|ShiftMask,             XK_g,                    spawn,          {.v = (const char*[]){ "umounter", NULL } } },
   { MODKEY,                       XK_p,                    spawn,          SHCMD("scrot -s -q 100 screenshot.png") },
@@ -172,9 +172,9 @@ static const Key keys[] = {
   { MODKEY,                       XK_w,                    spawn,          SHCMD("$BROWSER") },
   { MODKEY,                       XK_r,                    spawn,          SHCMD(TERMINAL " -e lf") },
   { MODKEY|ShiftMask,             XK_r,                    spawn,          SHCMD(TERMINAL " -e btm") },
-  { MODKEY,                       XK_n,                    spawn,          SHCMD(TERMINAL " -e newsboat; pkill -RTMIN+6 dwmblocks") },
-  { MODKEY,                       XK_e,                    spawn,          SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks; rmdir ~/.abook") },
-  { MODKEY,                       XK_i,                    spawn,          SHCMD(TERMINAL " -e abook -C ~/.config/abook/abookrc --datafile ~/.config/abook/addressbook") },
+  { MODKEY|ShiftMask,             XK_w,                    spawn,          SHCMD(TERMINAL " -e newsboat; pkill -RTMIN+6 dwmblocks") },
+  { MODKEY,                       XK_c,                    spawn,          SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks; rmdir ~/.abook") },
+  { MODKEY|ControlMask,           XK_c,                    spawn,          SHCMD(TERMINAL " -e abook -C ~/.config/abook/abookrc --datafile ~/.config/abook/addressbook") },
   { MODKEY|ControlMask,           XK_l,                    spawn,          SHCMD("layouthandler") },
   /* Bookmarks */
   { MODKEY,                       XK_b,                    spawn,          SHCMD("bookmarkthis")},
